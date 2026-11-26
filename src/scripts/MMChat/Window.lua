@@ -8,6 +8,14 @@ function MMChat.cmdLineAction(clientName, text)
     mmcp.chatTo(clientName, text)
 end
 
+-- The container the console currently lives in: a section of the MedUI dock
+-- while MedUI's docked layout is on, otherwise our own window.
+function MMChat.home()
+    local docked = MedUI and MedUI.Layout and MedUI.Layout.externalHome
+        and MedUI.Layout.externalHome("mmchat")
+    return docked or MMChat.window
+end
+
 function MMChat.startPrivateChat(clientName)
     -- Open a command line in this console that will private chat this client
     MMChat.console:enableCommandLine()
@@ -15,12 +23,12 @@ function MMChat.startPrivateChat(clientName)
     MMChat.console:setCmdAction(MMChat.cmdLineAction, clientName)
 
     -- Set the title of the container to "Chatting to <name>"
-    MMChat.window:setTitle(string.format("MMCP - Chatting to %s, type /exit to stop", clientName))
+    MMChat.home():setTitle(string.format("MMCP - Chatting to %s, type /exit to stop", clientName))
 end
 
 function MMChat.stopPrivateChat()
     MMChat.console:disableCommandLine()
-    MMChat.window:setTitle("MMCP Connections")
+    MMChat.home():setTitle("MMCP Connections")
 end
 
 MMChat.window = MMChat.window or Adjustable.Container:new({
@@ -134,9 +142,10 @@ registerNamedEventHandler("MMChat", "WindowUpdate", "sysMMCPPeerUpdateEvent", MM
 
 
 -- ── MedUI / Muxlet integration ──────────────────────────────────────────────
--- Contribute the MMCP console as a Muxlet pane content type via MedUI's bridge.
 -- MedUI is an optional, soft dependency: guard every call, and re-register
--- whenever MedUI (re)loads and raises MedUIMuxReady (idempotent).
+-- whenever MedUI (re)loads and announces the API (both are idempotent).
+
+-- Contribute the MMCP console as a Muxlet pane content type via MedUI's bridge.
 function MMChat.registerWithMedUI()
     if not (MedUI and MedUI.Mux and MedUI.Mux.registerExternal) then return end
     MedUI.Mux.registerExternal({
@@ -147,9 +156,27 @@ function MMChat.registerWithMedUI()
         package     = "MMChat",
         ready       = function() return (MMChat and MMChat.window and MMChat.console) and true or false end,
         widgets     = function() return {MMChat.console} end,
+        -- MedUI's bridge sends the console to its dock section instead while
+        -- the docked layout is on (same key as the dock registration below)
         home        = function() return MMChat.window end,
     })
 end
 
+-- Put the MMCP console in MedUI's dock (Mudlet 5.0+, when MedUI's docked
+-- layout is on); with the classic layout it stays in MMChat.window.
+function MMChat.registerWithMedUIDock()
+    if not (MedUI and MedUI.Layout and MedUI.Layout.registerExternal) then return end
+    if not (MMChat.window and MMChat.console) then return end
+    MedUI.Layout.registerExternal({
+        key     = "mmchat",
+        title   = "MMCP Connections",
+        package = "MMChat",
+        widgets = function() return {MMChat.console} end,
+        home    = function() return MMChat.window end,
+    })
+end
+
 registerNamedEventHandler("MMChat", "MMChatMedUIReady", "MedUIMuxReady", MMChat.registerWithMedUI)
+registerNamedEventHandler("MMChat", "MMChatMedUIDockReady", "MedUIDockReady", MMChat.registerWithMedUIDock)
 MMChat.registerWithMedUI()
+MMChat.registerWithMedUIDock()

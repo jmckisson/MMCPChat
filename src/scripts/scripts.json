@@ -1,8 +1,8 @@
 [
-       {
-              "name": "MMCPChat",
-              "isActive": "yes",
-              "script": "",
-              "isFolder": "yes"
-       }
+    {
+        "name": "MMChat",
+        "isActive": "yes",
+        "script": "",
+        "isFolder": "yes"
+    }
 ]

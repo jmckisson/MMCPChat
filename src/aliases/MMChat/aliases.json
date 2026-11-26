@@ -1,0 +1,115 @@
+[
+    {
+        "name": "AllowSnoop",
+        "isActive": "yes",
+        "regex": "(?i)^/allowsn(?:oop)? (.*)",
+        "script": "",
+        "isFolder": "no"
+    },
+    {
+        "name": "ChatAll",
+        "isActive": "yes",
+        "regex": "(?i)^/chata(?:ll)? (.*)",
+        "script": "",
+        "isFolder": "no"
+    },
+    {
+        "name": "ChatCall",
+        "isActive": "yes",
+        "regex": "(?i)^/(?:chat)?call ((?:\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})|(?:[a-zA-Z0-9-]+[\\.a-zA-Z]{2,}))(?::(\\d+))?",
+        "script": "",
+        "isFolder": "no"
+    },
+    {
+        "name": "ChatDisconnect",
+        "isActive": "yes",
+        "regex": "(?i)^/(?:chat)?disconnect (.*)",
+        "script": "",
+        "isFolder": "no"
+    },
+    {
+        "name": "ChatIgnore",
+        "isActive": "yes",
+        "regex": "(?i)^/(?:chat)?ignore (.*)",
+        "script": "",
+        "isFolder": "no"
+    },
+    {
+        "name": "ChatList",
+        "isActive": "yes",
+        "regex": "(?i)^/chatl(?:ist)?",
+        "script": "",
+        "isFolder": "no"
+    },
+    {
+        "name": "ChatName",
+        "isActive": "yes",
+        "regex": "(?i)^/chatn(?:ame)? (\\S+)",
+        "script": "",
+        "isFolder": "no"
+    },
+    {
+        "name": "ChatPing",
+        "isActive": "yes",
+        "regex": "(?i)^/(?:chat)?ping (.*)",
+        "script": "",
+        "isFolder": "no"
+    },
+    {
+        "name": "ChatTo",
+        "isActive": "yes",
+        "regex": "(?i)^/(?:chat|chatto) (.*?) (.*)",
+        "script": "",
+        "isFolder": "no"
+    },
+    {
+        "name": "ChatToGroup",
+        "isActive": "yes",
+        "regex": "(?i)^/chatg(?:roup)? ([a-z0-9]+) (.*)",
+        "script": "",
+        "isFolder": "no"
+    },
+    {
+        "name": "EmoteAll",
+        "isActive": "yes",
+        "regex": "(?i)^/emotea(?:ll)? (.*)",
+        "script": "",
+        "isFolder": "no"
+    },
+    {
+        "name": "Peek",
+        "isActive": "no",
+        "regex": "(?i)^/(?:chat)?peek (.*)",
+        "script": "",
+        "isFolder": "no"
+    },
+    {
+        "name": "SetGroup",
+        "isActive": "yes",
+        "regex": "(?i)^/setg(?:roup)? ([a-z0-9]+) ?(.*)",
+        "script": "",
+        "isFolder": "no"
+    },
+    {
+        "name": "Snoop",
+        "isActive": "yes",
+        "regex": "(?i)^/(?:chat)?snoop (.*)",
+        "script": "",
+        "isFolder": "no"
+    },
+    {
+        "name": "StartServer",
+        "isActive": "no",
+        "regex": "(?i)^/starts(?:erver)?( \\d+)?",
+        "script": "",
+        "isFolder": "no"
+    },
+    {
+        "name": "StopServer",
+        "isActive": "no",
+        "regex": "(?i)^/stops(?:erver)?",
+        "script": "",
+        "isFolder": "no"
+    }
+
+]

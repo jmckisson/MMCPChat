@@ -3,6 +3,6 @@
        "title": "MudMaster Chat Protocol Companion",
        "version": "1.0.0",
        "author": "Kymbahl",
-       "icon": "",
+       "icon": "icons/dragon.png",
        "outputFile": true
 }

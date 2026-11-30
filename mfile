@@ -1,8 +1,8 @@
 {
        "package": "MMChat",
        "title": "MudMaster Chat Protocol Companion",
-       "version": "1.0.0",
+       "version": "1.1.0",
        "author": "Kymbahl",
-       "icon": "icons/dragon.png",
+       "icon": "icons/mmchat.png",
        "outputFile": true
 }
